@@ -1,108 +1,69 @@
-# MCCTL 📊
+# MCCTL · mc-server-monitor 📊
 
-> Antes se llamaba **MCCTL**. Los enlaces antiguos de GitHub redirigen aquí; si tienes un clon local, actualízalo con `git remote set-url origin <nueva URL>`.
+[![CI](https://github.com/Adriyache32/mc-server-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/Adriyache32/mc-server-monitor/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
+Panel de escritorio liviano (Python + Tkinter) para monitorear y administrar servidores de Minecraft por **RCON**. Sin dependencias externas: solo la biblioteca estándar de Python.
 
-> Panel de monitoreo y administración para servidores Minecraft. RCON + GUI (Textual) + Terminal + Docker.
+> Antes el repo se llamaba **MCCTL**. Los enlaces antiguos redirigen aquí; si tienes un clon local, actualízalo con `git remote set-url origin https://github.com/Adriyache32/mc-server-monitor.git`.
 
-## ✨ Características
+## ✨ Qué hace
 
-- **RCON Manager**: Conexión segura, comandos con historial, autocompletado
-- **GUI Terminal (Textual)**: Dashboard en tiempo real, logs, métricas, players online
-- **CLI completo**: `mcctl status`, `mcctl cmd`, `mcctl logs`, `mcctl backup`
-- **Docker ready**: `docker run -d -p 25575:25575 adriyache32/mcctl`
-- **Multi-servidor**: Gestiona varios servidores desde una instancia
-- **Alertas**: Discord/Telegram/Email por eventos (crash, players, recursos)
+- **Cliente RCON propio** (protocolo Source RCON): autenticación y envío de comandos.
+- **Multi-servidor**: guarda varios servidores en `~/.config/mcctl/servers.json`.
+- **Logs en vivo** de servidores locales y lista de jugadores conectados.
+- **Detector de actividad sospechosa**: `/op`, `/gamemode`, `/give`, `/stop`, WorldEdit, spam, exploits de libros, TPS bajo, etc., con severidad (BAJA → CRÍTICA).
+- **Actividad por jugador**: chateando, comandos, combate, avances.
 
-## 🚀 Instalación
+## 🚀 Uso
+
+Requisitos: Linux con Python 3.10+ y Tk (`sudo apt install python3-tk` o `sudo pacman -S tk`).
 
 ```bash
-# Pip
-pip install mcctl
-
-# Docker
-docker run -d \
-  --name mcctl \
-  -e RCON_HOST=localhost \
-  -e RCON_PORT=25575 \
-  -e RCON_PASSWORD=${RCON_PASSWORD} \
-  -p 8080:8080 \
-  adriyache32/mcctl
-
-# Desde fuente
 git clone https://github.com/Adriyache32/mc-server-monitor.git
-cd MCCTL && pip install -e .
+cd mc-server-monitor
+./gui/mcctl-gui.sh        # o: python3 gui/mcctl-gui.py
 ```
 
-## ⚙️ Configuración
+En tu `server.properties` activa RCON:
 
-```yaml
-# ~/.config/mcctl/config.yaml
-servers:
-  survival:
-    host: "localhost"
-    port: 25575
-    password: "${RCON_PASSWORD_SURVIVAL}"
-  creative:
-    host: "192.168.1.50"
-    port: 25575
-    password: "${RCON_PASSWORD_CREATIVE}"
-
-alerts:
-  discord_webhook: "${DISCORD_WEBHOOK}"
-  telegram_bot: "${TELEGRAM_BOT_TOKEN}"
-  telegram_chat: "${TELEGRAM_CHAT_ID}"
-
-monitoring:
-  interval: 30  # segundos
-  metrics: [cpu, memory, players, tps]
+```properties
+enable-rcon=true
+rcon.port=25575
+rcon.password=una-contraseña-segura
 ```
 
-## 📸 Demo
-
-![MCCTL Demo](assets/demo.gif)
-
-## 🖥️ Uso CLI
+## 🧪 Tests
 
 ```bash
-mcctl list                    # Listar servidores
-mcctl connect survival        # Conectar RCON interactivo
-mcctl cmd survival "say Hola" # Enviar comando
-mcctl status survival         # Estado + métricas
-mcctl logs survival --follow  # Logs en tiempo real
-mcctl backup survival         # Backup mundo
-mcctl gui                     # Dashboard Textual
+pip install pytest
+python -m pytest -v
 ```
 
-## 🏗️ Arquitectura
+Los tests levantan un servidor RCON falso en localhost para validar autenticación y comandos, y cubren el detector de alertas. Funcionan sin pantalla (Tk se simula si no está disponible).
+
+## 🗺️ Hoja de ruta
+
+- [ ] CLI (`mcctl status`, `mcctl cmd`, `mcctl logs`)
+- [ ] Empaquetado con `pyproject.toml` (`pip install`)
+- [ ] Alertas a Discord/Telegram
+- [ ] Imagen Docker
+- [ ] Captura/GIF de demo
+
+## 🏗️ Estructura
 
 ```
-mcctl/
-├── cli.py              # Entry point (Click)
-├── core/
-│   ├── rcon.py         # Cliente RCON asyncio
-│   ├── server.py       # Modelo servidor + estado
-│   ├── monitor.py      # Métricas + alertas
-│   └── backup.py       # Backup mundos
-├── tui/
-│   ├── app.py          # Textual App
-│   ├── dashboard.py    # Dashboard principal
-│   ├── logs.py         # Visor logs
-│   └── players.py      # Lista players
-└── packaging/
-    ├── Dockerfile
-    ├── pyproject.toml
-    └── spec/
+gui/
+├── mcctl-gui.py   # App Tkinter: RCON, Detector, ServerMan y la interfaz
+└── mcctl-gui.sh   # Lanzador
+tests/             # pytest: RCON con servidor falso + detector
 ```
 
 ## 🤝 Contribuir
 
-Ver [CONTRIBUTING.md](CONTRIBUTING.md)
+Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📄 Licencia
 
-MIT — ver [LICENSE](LICENSE)
-
----
-
-**¿Útil? ⭐ Star ayuda a mantener el proyecto.**
+MIT — ver [LICENSE](LICENSE).
