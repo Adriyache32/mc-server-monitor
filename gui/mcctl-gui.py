@@ -52,7 +52,8 @@ class RCON:
 
     def _auth(self):
         r = self._send(3, self.password)
-        if r and r[1] == 2:
+        # El servidor responde con id -1 cuando la contraseña es incorrecta.
+        if r and r[1] == 2 and r[0] != -1:
             self.authed = True
             return True, "OK"
         self.authed = False
