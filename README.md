@@ -1,5 +1,8 @@
 # MCCTL 📊
 
+> Antes se llamaba **MCCTL**. Los enlaces antiguos de GitHub redirigen aquí; si tienes un clon local, actualízalo con `git remote set-url origin <nueva URL>`.
+
+
 > Panel de monitoreo y administración para servidores Minecraft. RCON + GUI (Textual) + Terminal + Docker.
 
 ## ✨ Características
@@ -27,7 +30,7 @@ docker run -d \
   adriyache32/mcctl
 
 # Desde fuente
-git clone https://github.com/Adriyache32/MCCTL.git
+git clone https://github.com/Adriyache32/mc-server-monitor.git
 cd MCCTL && pip install -e .
 ```
 

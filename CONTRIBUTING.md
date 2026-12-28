@@ -1,7 +1,7 @@
 # Contribuir a MCCTL
 ## Dev
 ```bash
-git clone https://github.com/Adriyache32/MCCTL.git
+git clone https://github.com/Adriyache32/mc-server-monitor.git
 cd MCCTL
 pip install -e .
 mcctl --help
